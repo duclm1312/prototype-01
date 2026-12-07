@@ -1,0 +1,25 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Node / Web builds
+node_modules/
+dist/
+build/
+.vite/
+*.log
+
+# Godot 4+ generated cache/exports
+.godot/
+export_presets.cfg
+*.translation

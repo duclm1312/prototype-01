@@ -73,6 +73,7 @@
 
 ### Staged Milestone Plan (Combat-First Vertical Slice!)
 Since **Tactical Grid Combat** is the 70% Star, prove it feels fun *first*:
+- [x] **Milestone 0 (Engine Setup):** Install Godot 4.7.2 (Standard / GDScript), scaffold `project.godot` (pixel-art crisp filtering + Compatibility renderer for Web/PC demos), and verify running the 8×8 test grid scene.
 - [ ] **Milestone 1 (Tiny Playable Core):**
   - **1 Compact Tactical Grid Map (8×8 or 10×10):** Mega-Mart entrance perimeter defense with **3 starter characters** (MC + 2 allies, 1 trait & 2–3 skills each), **2–3 placeable defenses** (e.g., Barricade, Shock Trap, Auto-Turret), and **3 starter enemies** (e.g., 1 Alien Swarmer, 1 Alien Spitter, 1 Rogue Security Bot).
   - **Minimal Day Hub Screen:** Spend battle loot on placing/upgrading a defense tile + completing 1–2 Daily Store Orders -> start next Night.
@@ -88,11 +89,13 @@ Since **Tactical Grid Combat** is the 70% Star, prove it feels fun *first*:
 ---
 
 ## 7. Open Questions & Decisions
-### Still Figuring Out
-- **Tech / Engine choice:** Pick the best beginner-friendly toolset for a 2D pixel-art grid tactical RPG + UI hub (e.g., **Web/HTML5 (TypeScript/React or Canvas)** vs. **Godot**).
+### Next Up (Milestone 1 Design Details)
+- Define the exact **3 starter characters** (names, traits, 2–3 skills), **3 starter enemies**, and **3 starter defenses** once Godot is up and running.
 
 ### Decided So Far
 - Personal indie project focused on learning by building.
+- **Tech Stack:** **Godot 4 (Standard / GDScript)** with Compatibility renderer (ready for PC + Web/Vercel/itch.io demos) and crisp pixel-art scaling.
+- **Version Control:** GitHub repo at `https://github.com/duclm1312/prototype-01`.
 - **World & Theme:** **Fortified Automated Mega-Mart** in a **Post-AI + Alien-Invaded** apocalypse (*StarCraft / Tower Dominion* alien creatures + haywire/corrupted AI robots; bright, fun 2D Pixel Art tone).
 - **Center of Gravity (Direction B):** **~70% Compact Turn-Based Tactical Grid RPG** (Night) + **~30% Streamlined Outpost, Store & Bonds Prep Hub** (Day).
 - **Unified Combat Engine:** One tactical grid system (compact *The Last Spell* / *Disgaea* feel) powers both **Outpost Perimeter Defense** and **Branching Route Exploration** battles.

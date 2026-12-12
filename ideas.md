@@ -1,105 +1,120 @@
-# Prototype 01 — Game Ideas & Notebook
+# Prototype 01 — Game Design & Development Notebook
 
-> A living notebook to capture sparks, organize design thoughts, and shape our first playable prototype. Nothing here is set in stone!
-
----
-
-## 1. Raw Brain Dump (Sparks & "What Ifs")
-*Drop any unfiltered ideas, cool moments, mechanics, or random thoughts here before worrying about where they fit.*
-
-- **Origin Spark:** Standing in a supermarket fantasizing about surviving an apocalypse and figuring out how long the store's stock would last—*without* doing cliché zombies!
-- **World Hook:** **Fortified Automated Mega-Mart** in a **Post-AI + Alien-Invaded** world!
-- Blends the **Day/Night rhythm of *Persona*** (relationships, prepping, town life -> combat) with **grid-based Tactical RPG combat (*Disgaea* / compact *The Last Spell*)** and a **post-apocalyptic Store & Outpost hub**.
-- **2D Pixel Art** aesthetic—bright, readable, scrappy/fun rather than bleak/muddy.
+> Living design & handoff document for **Prototype 01** (`f:\Dev\prototype-01` | GitHub: `https://github.com/duclm1312/prototype-01`).
+> Updated so development can seamlessly continue in any session or environment.
 
 ---
 
-## 2. Inspirations & Player Taste Profile
+## 1. High-Level Vision & Center of Gravity
 
-### Favorite & Habitual Games
-| Game | Habit / Role | Key Design Takeaways (Why It Works) |
-| :--- | :--- | :--- |
-| **Persona Series** | Avid JRPG favorite | Iconic **Day Prep / Relationships -> Combat** loop; social bonds directly power up squad abilities & combat synergies. |
-| **Disgaea / Octopath Traveler / Ys** | Avid JRPG favorites | Grid tactical RPG positioning & fun tone (*Disgaea*); crisp strategic turn-based mechanics & pixel aesthetic (*Octopath*); snappy adventure pacing. |
-| **The Last Spell** *(Key Structural Ref)* | Combat/Loop inspiration | **Day:** Reinforce town/gate layout & prep. **Night:** Turn-based tactical grid combat where your Day-built defenses physically matter on the map. |
-| **StarCraft & Tower Dominion** | Enemy/World inspiration | Distinct alien swarm creatures (*Zerg / Artronids*) pushing against fortified choke points and tech defenses. |
-| **League of Legends (ARAM)** | Almost daily habit | Fast jump-in sessions; adapting strategy to semi-random setups; tactical positioning & team synergy. |
-| **Civilization Series (esp. Civ VI)** | Longtime favorite *(VI > V & VII)* | Spatial tile planning, adjacency bonuses, and interlocking resource decisions. |
-| **Mini Metro** | Frequent stress reliever | Clean minimalist readability; gentle strategic escalation. |
-| **Dicero** *(Mobile)* | Daily habit | Bite-sized sessions; pixel art; build synergies; **solo play with async/semi-multiplayer social layers**. |
-| **Monster Hunter (mostly Wilds)** | Loved, less time now | Satisfying prep -> hunt -> loot -> upgrade loop *(respect the player's time!)*. |
-
-### Your "Design DNA"
-1. **Tactical turn-based strategy over reflexes:** Grid positioning, skills, synergies, and smart preparation.
-2. **Spatial puzzles:** Layout/placement matters (reinforcing the outpost perimeter + tactical grid positioning).
-3. **Meaningful Day/Night rhythm:** Prep, trade, and bond by Day; test your build and haul back loot by Night.
-4. **Respecting time:** Compact, punchy sessions playable in 15–30 minutes.
+* **Premise (3-Sentence Hook):** Humanity automated its cities, mega-marts, and defense grids with AI—then an **Alien Swarm** invaded and shattered the network. Now the planet is overrun by both **Alien Creatures** (*StarCraft / Tower Dominion* style) and **haywire/corrupted AI Robots**. You and a small crew hold out inside a **fortified Automated Mega-Mart**, repurposing its stock, drones, and security tech to survive, trade with wandering survivors, and reclaim the ruins.
+* **Genre:** 2D Pixel Art Turn-Based Tactical Hex RPG + Post-Apocalyptic Outpost, Store & Bond Hub.
+* **Tone & Art:** Simple, fun, scrappy/hopeful (*Persona / Disgaea* energy)—bright supermarket/neon-tech accents mixed with alien purples/greens, rather than gloomy zombie mud. **2D Pixel Art** with simple left/right-flipped sprites standing on a tilted hex board.
+* **True Center of Gravity (Direction B — ~70% / ~30% Split):**
+  - **~70% THE STAR — Compact Tactical Hex RPG (Night):** Turn-based tactical grid battles (~8×8 hexes, 2–3 characters per squad, 3–8 enemies) powering **both** Outpost Perimeter Defense and Branching Route Exploration encounters.
+  - **~30% STRATEGIC PREP HUB — Streamlined Outpost, Store & Bonds (Day):** Fast, zero-bloat Commander View between nights (place/reinforce perimeter defenses, fill scarce Store Orders, read Intel, assign squads, build *Persona*-lite character bonds).
+* **Long-Term North Star (Parking Lot):** Solo-first, structured cleanly so it can grow into *Dicero*-style **semi-multiplayer / async social play** later (player-to-player store trading via counter slots, shared wasteland community goals, weekly seeded leaderboards).
 
 ---
 
-## 3. World, Aesthetic & Setting (Locked In!)
-* **The Premise (3-Sentence Setup):** Humanity automated its cities, mega-marts, and defense grids with AI—then an **Alien Swarm** invaded and shattered the network. Now the planet is overrun by both **alien creatures** (*StarCraft / Tower Dominion* style) and **haywire/corrupted AI robots**. You and a small crew hold out inside a **fortified Automated Mega-Mart**, repurposing its stock, drones, and security tech to survive, trade with wandering survivors, and reclaim the ruins.
-* **Why This Mashup Works:**
-  - **Supermarket / Mega-Mart Hub:** Instantly explains why your base has a Store, scarce supplies (Rations, Med-Gels, Power Cells, Scrap/Tech), security shutters, and automated turrets!
-  - **Two Distinct Enemy Factions:** Fast/swarming **Alien Creatures** + armored/ranged **Rogue AI Bots** *(and later: corrupted Bio-Mech hybrids!)* give crisp tactical variety and clean pixel-art silhouettes.
-  - **Tone:** Fun, scrappy, slightly quirky (*Persona / Disgaea* energy)—bright supermarket/neon-tech accents mixed with alien purples/greens, rather than grimdark mud.
-* **Guardrail:** Keep lore lightweight at first! Let the visual vibe, character banter, and enemy types carry the world before writing heavy story scripts.
+## 2. Player Taste Profile & Key Inspirations
+
+| Inspiration | Role in Prototype 01 |
+| :--- | :--- |
+| **Persona Series** | Day Prep / Store / Relationships -> Night Combat rhythm; Bonds directly unlock combat passives & boost squad synergy. |
+| **Disgaea / Octopath Traveler / Ys** | Grid tactical positioning & fun tone (*Disgaea*); visible **Speed Turn Timeline** & crisp pixel aesthetic (*Octopath*); snappy pacing. |
+| **The Last Spell** | Day defense placement physically appearing on the Night battle map *(shrunk down from 60+ hordes to compact 3–8 enemy puzzles)*. |
+| **Battle Brothers / DOS2** | **Tilted 2.5D Hex tabletop angle** + **Shared AP pool** paying for both movement and skills. |
+| **StarCraft & Tower Dominion** | Alien swarm creatures pushing against fortified choke points and tech defenses. |
+| **Civilization VI / Mini Metro** | Spatial hex layout planning, adjacency synergies, clean visual readability, stress-relieving pacing. |
+| **League (ARAM) / Dicero / Monster Hunter** | Bite-sized 15–30 min sessions; adapting to semi-random intel/routes; prep -> fight -> loot -> upgrade loop; future async semi-multiplayer. |
 
 ---
 
-## 4. Market Research: Where This Sits
+## 3. Core Gameplay Mechanics (Locked In)
 
-**Core positioning:** **"Compact *The Last Spell* meets *Persona*-style Post-Apoc Mega-Mart Hub (Aliens + Rogue AI)."**
-- **The Last Spell:** Shares Day defense-building -> Night tactical grid combat, *but* is grimdark fantasy with 60+ enemy hordes, no storefront economy, no branching exploration, and minimal character bonds.
-- **Darkest Dungeon / Into the Breach:** Great compact tactical runs, *but* lack the storefront resource trade-offs and outpost perimeter building.
-- **Dustland Delivery / My Time at Sandrock / Moonlighter:** Post-apoc trading or cozy shopkeeping, *but* without grid-based tactical RPG combat.
+### A. Visual Perspective & Grid
+* **Tilted / 2.5D Pointy-Top Hex Grid** (looking down from height at a tabletop diagonal angle, *Civ VI / Battle Brothers* feel—NOT steep multi-angle isometric).
+* Uses simple left/right-flipped 2D pixel sprites on top of chunky 2.5D hex slabs so art stays achievable.
+* **Shared Grid:** Day perimeter defense placement and Night Outpost Defense use the same hex grid so walls, traps, and turrets transfer 1-to-1.
 
----
+### B. Combat Turn System (Night — Unified Engine)
+* **Hybrid Speed Timeline + Shared AP (`C + B`):**
+  - **Round-Based Speed Timeline:** At the start of each round, all living units (Allies, Enemies, Auto-Turrets) line up on a visible turn-order bar sorted by **`SPD`**. Speed buffs/debuffs visibly shift turn order.
+  - **Shared `AP` Pool:** Each character gets a pool of **Action Points (`AP`)** per turn (buffable via stats/skills/items). `AP` pays for **both**:
+    - **Movement:** `1 AP` per normal hex; higher cost (e.g., `2 AP`) to climb raised elevation tiles or cross rough terrain.
+    - **Skills / Actions:** Each skill has an explicit `AP` cost (e.g., `2–3 AP`).
+  - **Elevation:** Hex tiles support an `elevation` property (start simple in Milestone 1 with 1–2 raised high-ground tiles costing `2 AP` to climb for range/damage advantage).
+* **Two Night Modes Sharing ONE Combat Engine:**
+  1. **Defend Mode:** Turn-based hex combat directly on your reinforced Mega-Mart perimeter (gate / outside the store), where Day-built Barricades, Shock Traps, and Auto-Turrets physically exist on the grid.
+  2. **Explore Mode:** Randomly generated **Branching Route Map** (Scrap/Mining nodes, Events, Caches, Enemy encounters -> small procedural hex arenas using the exact same combat engine).
+* **Intel + Free Squad Splitting:**
+  - An **Intel Forecast** announces incoming waves *and* high-loot exploration windows.
+  - Every night, the player freely assigns characters to **Defending** and **Exploring** squads.
+  - **The Main Character manually leads ONE squad** (you play that tactical mode); **the other squad auto-resolves** using stats, gear, relationships, and Day-built defenses.
 
-## 5. The Core Concept (Direction B: 70% Tactical RPG / 30% Prep Hub)
-
-* **THE STAR (~70% of playtime & dev focus) — Compact Tactical Grid RPG (Night):** Turn-based tactical grid battles (**~8×8 to 10×10** grid, **2–3 characters**, **3–8 enemies**) used for **both** defending your reinforced Mega-Mart perimeter and clearing encounters on branching wasteland expeditions.
-* **THE STRATEGIC PREP HUB (~30% of playtime — Streamlined!) — Outpost, Store & Bonds (Day):** Crisp Commander View between nights:
-  - **Intel Forecast:** Previews incoming waves (alien swarm / rogue bot raid) and bonus-loot exploration windows.
-  - **Outpost & Perimeter Layout:** Compact grid around the Mega-Mart entrance/loading bay to place economy/crafting modules and defenses (barricades, shock traps, auto-turrets).
-  - **Store Management (Strategic Resource Engine):**
-    - *Milestone 1 Core (C + A):* **2–3 Daily Orders** from survivors/traders using **4–5 shared scarce resources** (e.g., *Rations, Med-Gels, Power Cells, Scrap*, + *Credits*)—every trade is a real *sell vs. keep* choice.
-    - *Milestone 2 Layer (Lightweight B):* **2–3 expandable Store Counter Slots** + 1 daily Market Demand tag for surplus loot *(also doubles cleanly as a future async player-to-player trade stall)*.
-  - **Squad Assignment & Bonds (*Persona*-lite):** Named characters (survivors + maybe a friendly reprogrammed store bot!) with distinct traits and skills. You assign Defend vs. Explore squads (**MC manually leads one; the other auto-resolves**). Pairings, orders, and quick Day interactions raise **Bonds**, unlocking combat passives and stronger auto-resolve odds.
-
----
-
-## 6. Scope Keeper (Protecting Our First Game!)
-
-### Staged Milestone Plan (Combat-First Vertical Slice!)
-Since **Tactical Grid Combat** is the 70% Star, prove it feels fun *first*:
-- [x] **Milestone 0 (Engine Setup):** Install Godot 4.7.2 (Standard / GDScript), scaffold `project.godot` (pixel-art crisp filtering + Compatibility renderer for Web/PC demos), and verify running the 8×8 test grid scene.
-- [ ] **Milestone 1 (Tiny Playable Core):**
-  - **1 Compact Tactical Grid Map (8×8 or 10×10):** Mega-Mart entrance perimeter defense with **3 starter characters** (MC + 2 allies, 1 trait & 2–3 skills each), **2–3 placeable defenses** (e.g., Barricade, Shock Trap, Auto-Turret), and **3 starter enemies** (e.g., 1 Alien Swarmer, 1 Alien Spitter, 1 Rogue Security Bot).
-  - **Minimal Day Hub Screen:** Spend battle loot on placing/upgrading a defense tile + completing 1–2 Daily Store Orders -> start next Night.
-- [ ] **Milestone 2 (Add Exploration, Squad Split & Bonds):**
-  - Add the **Branching Route Map** + small procedural tactical arenas (reusing Milestone 1's exact combat engine).
-  - Add **Squad Assignment + Auto-Resolve** + **Intel Forecast** + **Bond levels** giving combat/auto-resolve perks + lightweight **Store Counter Slots**.
-- [ ] **Milestone 3 (Content & Pixel Art Polish):** More characters, Alien/Bot/Bio-Mech enemies, skills, outpost modules, relationship vignettes, audio, and pixel art polish.
-
-### Parking Lot / Long-Term North Star Ideas
-- **Semi-Multiplayer / Async Social Layer (*Dicero*-style):** Solo core game + future online hooks to co-op (player-to-player trading via Store Counter Slots, shared wasteland boss/supply goals), compete (weekly seeded expedition/defense leaderboards), and interact asynchronously.
-- Larger character roster, deep multi-faction storylines, complex romance/quest trees.
+### C. Day Phase (~30% — Streamlined Strategic Prep Hub)
+* **Outpost & Gate Layout:** Compact hex layout around the Mega-Mart entrance to place/upgrade economy modules and perimeter defenses (Barricades, Shock Traps, Auto-Turrets).
+* **Store Management (Strategic Resource Engine):**
+  - **Milestone 1 Core (`C + A`):** **2–3 Daily Orders** from travelers/factions built on **4–5 shared scarce resources** (e.g., *Rations, Med-Gels, Power Cells, Scrap*, + *Credits*). Because the exact same resources fuel the Outpost, Squad, and Store, every order is a real *trade vs. keep* dilemma.
+  - **Milestone 2 Layer (Lightweight `B`):** **2–3 expandable Store Counter Slots** + 1 simple daily Market Demand tag for surplus loot *(also doubles as the future async player-to-player trade stall)*.
+* **Characters & Relationships (*Persona*-lite):** Squad assignments, pairings, and store orders raise **Bond Ranks**, unlocking combat passives and stronger auto-resolve odds.
 
 ---
 
-## 7. Open Questions & Decisions
-### Next Up (Milestone 1 Design Details)
-- Define the exact **3 starter characters** (names, traits, 2–3 skills), **3 starter enemies**, and **3 starter defenses** once Godot is up and running.
+## 4. Character Sheet / Stat Schema *(In Progress — Next Decision!)*
 
-### Decided So Far
-- Personal indie project focused on learning by building.
-- **Tech Stack:** **Godot 4 (Standard / GDScript)** with Compatibility renderer (ready for PC + Web/Vercel/itch.io demos) and crisp pixel-art scaling.
-- **Version Control:** GitHub repo at `https://github.com/duclm1312/prototype-01`.
-- **World & Theme:** **Fortified Automated Mega-Mart** in a **Post-AI + Alien-Invaded** apocalypse (*StarCraft / Tower Dominion* alien creatures + haywire/corrupted AI robots; bright, fun 2D Pixel Art tone).
-- **Center of Gravity (Direction B):** **~70% Compact Turn-Based Tactical Grid RPG** (Night) + **~30% Streamlined Outpost, Store & Bonds Prep Hub** (Day).
-- **Unified Combat Engine:** One tactical grid system (compact *The Last Spell* / *Disgaea* feel) powers both **Outpost Perimeter Defense** and **Branching Route Exploration** battles.
-- **Intel + Squad Splitting:** Intel previews waves & bonus-loot windows; player freely assigns squads; **MC manually leads one squad while the other auto-resolves**.
-- **Store Strategy:** Daily Orders & Reputation on 4–5 shared scarce resources first; lightweight 2–3 Counter Slots + daily demand added in Milestone 2.
-- **Relationships (*Persona*-lite):** Bonds built via squad pairings and store/day choices directly buff combat & auto-resolve.
-- **Long-term North Star:** Solo-first, structured to support *Dicero*-style **semi-multiplayer** later.
+*Goal: Define one complete, reusable Character Sheet template upfront so Combat, UI, Day Hub, and Auto-Resolve share a single clean schema from day one, then tweak values iteratively.*
+
+### Current Draft Under Review *(Not Finalized Yet)*
+* **6 Core Stats:**
+  | Stat | Combat Role | Day / Auto-Resolve Role |
+  | :--- | :--- | :--- |
+  | **`HP`** | Health before KO | Survivability on auto-resolved runs |
+  | **`AP`** | Shared pool for movement (`1–2 AP`/hex) & skills | Actions / tactical flexibility per turn |
+  | **`SPD`** | Turn Order Timeline position | Scouting / extraction odds |
+  | **`ATK`** | Weapon & direct combat skill damage | Combat power on auto-resolve |
+  | **`DEF`** | Flat damage reduction (`Damage - DEF`, min 1) | Reduces damage on raids/defense |
+  | **`TEC`** | Healing, shields, traps/turrets, bot hacking | Repair, crafting & store-tech utility |
+* **Identity & Growth Blocks:**
+  - **Profile:** `Name`, `Role`, `Level / XP`
+  - **Passive Trait (1):** Unique playstyle rule
+  - **Skills (2–4):** `AP Cost`, `Range`, `Scaling (ATK/TEC)`, `Effect` *(damage, knockback, speed debuff, shield, etc.)*
+  - **Gear Slots (3):** `Weapon`, `Armor`, `Gadget` *(wired on schema early, populated gradually)*
+  - **Bond Rank (1–5):** *Persona*-lite relationship tier
+* **Open Question to Decide Next:** Confirm or customize this stat sheet (e.g., whether to add/change `MP/Energy`, `Crit %`, `Accuracy/Dodge`, or a Store/Charm stat).
+
+---
+
+## 5. Tech Stack & Current Project State
+
+* **Engine:** **Godot 4.7.2 (Standard / GDScript)** — installed at `F:\Setup\Godot`.
+* **Project Config (`project.godot`):** `config_version=5`, `1280×720` (`canvas_items` / `keep`), **Nearest** default texture filtering (crisp pixel art), **GL Compatibility** renderer (ready for PC + Web/Vercel/itch.io demos; note: keep Thread Support OFF on Web export to avoid header issues).
+* **Repo Structure:**
+  - `project.godot` & `icon.svg` — Configured Godot 4.7.2 project (verified running cleanly with 0 errors/warnings).
+  - `scenes/main.tscn` — Minimal root `Node2D` scene pointing to `scripts/main.gd`.
+  - `scripts/main.gd` — **Working 8×8 Tilted 2.5D Pointy-Top Hex Grid prototype**:
+    - Odd-r offset ↔ axial coordinate math, accurate mouse-to-hex cube rounding, hex distance helper.
+    - Chunky 2.5D hex tile slabs drawn back-to-front, red spawn row (row 0), teal Mega-Mart gate row (row 7), 2-hex range highlight, and clickable blue standee placeholder unit.
+  - `data/` & `assets/` — Starter folders ready for data schemas and pixel art.
+  - `.gitignore` — Covers OS/editor files, Node/Web, and Godot `.godot/` cache (keeps `.import` and `.uid` tracked).
+
+---
+
+## 6. Roadmap & Immediate Next Steps
+
+### Completed
+- [x] **Design Alignment:** Locked Direction B (70% Tactical Hex RPG / 30% Mega-Mart Store & Outpost Hub), World Theme (Mega-Mart + Post-AI + Alien Swarm), Tilted 2.5D Hex Grid, and Speed Timeline + Shared AP combat.
+- [x] **GitHub Repo:** Initialized & connected `https://github.com/duclm1312/prototype-01` (`main`).
+- [x] **Milestone 0 (Engine Setup):** Installed Godot 4.7.2, verified running cleanly, upgraded starter scene to an interactive **8×8 2.5D Tilted Hex Grid**.
+
+### Next Up — Milestone 1 (Tiny Playable Vertical Slice)
+- [ ] **Step 1 (Right Here!):** Finalize the **Character Sheet / Stat Schema** (Section 4) and implement reusable data classes (`UnitData`, `SkillData`, `DefenseData`) in Godot.
+- [ ] **Step 2:** Define the **3 Starter Characters** (MC + 2 allies), **3 Starter Enemies** (Alien Swarmer, Alien Spitter, Rogue Security Bot), and **3 Starter Defenses** (Barricade, Shock Trap, Auto-Turret).
+- [ ] **Step 3:** Build **Playable Night Defense Battle** on the 8×8 2.5D Hex Grid: visible **Speed Turn Timeline**, **Shared AP** movement (with 1–2 raised elevation tiles costing `2 AP`) & skills, basic enemy AI, defenses acting/blocking, and win/lose conditions.
+- [ ] **Step 4:** Add a **Minimal Day Hub Screen** between nights (spend loot to place/upgrade a perimeter defense + complete 1–2 scarce Daily Store Orders -> start next Night).
+
+### Later Milestones
+- [ ] **Milestone 2:** Branching Route Exploration Map + procedural hex arenas (reusing the exact same combat engine) + Squad Splitting & Auto-Resolve + Intel Forecast + Bond Ranks + lightweight Store Counter Slots (2–3 slots + daily demand tag).
+- [ ] **Milestone 3:** Content expansion (more characters, Alien/Bot/Bio-Mech enemies, skills, relationship vignettes) + Pixel Art & Audio polish + Web demo export (itch.io / Vercel).
+- [ ] **Long-Term Parking Lot:** *Dicero*-style async semi-multiplayer (player-to-player trading via Store Counter Slots, co-op community goals, weekly seeded leaderboards).

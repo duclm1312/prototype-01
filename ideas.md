@@ -8,15 +8,18 @@
 ## 1. High-Level Vision & Center of Gravity
 
 * **Premise (3-Sentence Hook):** Humanity automated its cities, mega-marts, and defense grids with AI—then an **Alien Swarm** invaded and shattered the network. Now the planet is overrun by both **Alien Creatures** (*StarCraft / Tower Dominion* style) and **haywire/corrupted AI Robots**. You and a small crew hold out inside a **fortified Automated Mega-Mart (`WonMart`)**, repurposing its stock, drones, and security tech to survive, trade with wandering survivors, and reclaim the ruins.
-* **Genre:** 2D Pixel Art Turn-Based Tactical Hex RPG + Post-Apocalyptic Outpost, Store & Bond Hub.
-* **Tone & Art:** Simple, fun, scrappy/hopeful (*Persona / Disgaea* energy)—bright supermarket/neon-tech accents mixed with alien purples/greens, rather than gloomy zombie mud. **2D Pixel Art** with simple left/right-flipped sprites standing on a tilted hex board.
+* **Genre:** 2D Pixel Art Turn-Based Tactical Isometric RPG + Post-Apocalyptic Outpost, Store & Bond Hub.
+* **Tone & Art:** Simple, fun, scrappy/hopeful (*Persona / Disgaea* energy)—bright supermarket/neon-tech accents mixed with alien purples/greens, rather than gloomy zombie mud. **2D Pixel Art** with simple left/right-flipped sprites standing on a 2.5D isometric diamond board.
 * **True Center of Gravity (Direction B — ~70% / ~30% Split):**
-  - **~70% THE STAR — Compact Tactical Hex RPG (Night):** Turn-based tactical grid battles (~8×8 hexes, 2–3 characters per squad, 3–8 enemies) powering **both** Outpost Perimeter Defense and Branching Route Exploration encounters.
+  - **~70% THE STAR — Compact Tactical Isometric RPG (Night):** Turn-based 4-way isometric battles (2–3 starter characters scaling upward, compact squads) powering **both** Outpost Perimeter Defense and Branching Route Exploration encounters.
   - **~30% STRATEGIC PREP HUB — Streamlined Outpost, Store & Bonds (Day):** Fast, zero-bloat Commander View between nights (place/reinforce perimeter defenses, fill scarce Store Orders, read Intel, assign squads, build *Persona*-lite character bonds).
 * **Long-Term North Star (Parking Lot):** Solo-first, structured cleanly so it can grow into *Dicero*-style **semi-multiplayer / async social play** later (player-to-player store trading via counter slots, shared wasteland community goals, weekly seeded leaderboards).
 
 ### Narrative, Roster Growth & Flavor Notes *(Remember for Script & Worldbuilding)*
-* **Starter Squad & Narrative Recruitment:** Begin with a starter squad of **3 `WonMart` crew members** (**Manager**, **Sparks** the Stock-Bot, and **Pip** the Clumsy Assistant), then recruit additional characters (such as the **Wasteland Scavenger**) over the course of the game through narrative/story beats (key anchor for scriptwriting later, and naturally expands Squad Splitting options).
+* **Starter Squad & Narrative Recruitment (8–10 Total Cast Target):** Begin with a starter squad of **3 `WonMart` crew members** (**Manager**, **Sparks** the Stock-Bot, and **Pip** the Clumsy Assistant), then recruit additional characters (such as the **Wasteland Scavenger**, **Ex-AI Tech / Field Medic**, etc.) across Act 1 and later Acts through narrative/story beats—targeting a full endgame cast of **8–10 distinct characters**.
+* **Campaign Structure (Multi-Act Arc):**
+  - **Act 1 — Securing `WonMart` & the Neighborhood *(Intro / Defense-Only)*:** Roughly ~6+ in-game days where each day/beat unlocks one of the 6 sectors (`S1` Main Courtyard & Gate → `S2` South Parking Lot → `S3` `WonMart` Rooftop → `S4` Side Street & Back Alley → `S5` Storage Yard & East Alley → `S6` Power Substation). Focuses solely on **Defense, Perimeter Building, Store Orders, Meal Time, and early Bonds** (no Exploration or Squad Splitting yet) so players learn the core mechanics cleanly. Once secured, the full `28×22` neighborhood becomes the persistent home defense battlefield for later Acts.
+  - **Act 2+ — Into the City *(Exploration, Squad Splitting & New Maps)*:** Unlocks **Branching Route Exploration**, **Squad Splitting & Auto-Resolve**, **new maps**, deeper factions, Bio-Mech hybrid enemies, and expands the crew toward the full **8–10 character** roster.
 * **Player-Customizable Character Names:** Use default/prototype names during testing, while keeping all internal code and dialogue systems bound to immutable IDs (`UnitData.id`) separated from editable display names (`display_name` / future `default_name` + dialogue name tokens like `{manager}`) so players can freely name their crew.
 * **Anonymous World + Subtle Vietnamese Cultural Roots:** Keep the game's geography and culture intentionally anonymous/ambiguous so players anywhere can project themselves onto the characters—while sprinkling subtle nods to Vietnamese roots:
   - **Store Name:** **`WonMart`** (playful reference to Vietnam's *WinMart* that also reads naturally anywhere).
@@ -31,7 +34,7 @@
 | **Persona Series** | Day Prep / Store / Relationships -> Night Combat rhythm; Bonds directly unlock combat passives & boost squad synergy. |
 | **Disgaea / Octopath Traveler / Ys** | Grid tactical positioning & fun tone (*Disgaea*); visible **Speed Turn Timeline** & crisp pixel aesthetic (*Octopath*); snappy pacing. |
 | **The Last Spell** | Day defense placement physically appearing on the Night battle map *(shrunk down from 60+ hordes to compact 3–8 enemy puzzles)*. |
-| **Battle Brothers / DOS2** | **Tilted 2.5D Hex tabletop angle** + **Shared AP pool** paying for both movement and skills. |
+| **Battle Brothers / DOS2 / Into the Breach** | Crisp 4-way **2.5D Isometric Square Grid** (*Into the Breach / Disgaea* feel) + **Shared AP pool** paying for both movement and skills. |
 | **StarCraft & Tower Dominion** | Alien swarm creatures pushing against fortified choke points and tech defenses. |
 | **Civilization VI / Mini Metro** | Spatial hex layout planning, adjacency synergies, clean visual readability, stress-relieving pacing. |
 | **League (ARAM) / Dicero / Monster Hunter** | Bite-sized 15–30 min sessions; adapting to semi-random intel/routes; prep -> fight -> loot -> upgrade loop; future async semi-multiplayer. |
@@ -41,20 +44,23 @@
 ## 3. Core Gameplay Mechanics (Locked In)
 
 ### A. Visual Perspective & Grid
-* **Tilted / 2.5D Pointy-Top Hex Grid** (looking down from height at a tabletop diagonal angle, *Civ VI / Battle Brothers* feel—NOT steep multi-angle isometric).
-* Uses simple left/right-flipped 2D pixel sprites on top of chunky 2.5D hex slabs so art stays achievable.
-* **Shared Outpost Map (Locked In):** **One unified `15×15` (225-hex) map with `WonMart` in the center** (7-hex central store compound, surrounding buildable defense perimeter, raised loading-dock/crate elevation hexes, and 4-sided wasteland approach edges) navigated via `Camera2D` pan & zoom—replacing 4 separate side maps so Day placement and Night Defense stay 1-to-1 on one persistent battlefield.
+* **2.5D Isometric Square (Diamond) Grid** (*Disgaea / Into the Breach / FFT* feel, 4-way cardinal movement & Manhattan distance)—cleanly aligns straight streets, fences, doorways, and L-shaped buildings with zero zig-zag.
+* Uses simple left/right-flipped 2D pixel sprites on top of chunky 2.5D diamond slabs so art stays achievable.
+* **Shared Expandable Outpost Map (Locked In):** **One unified `28×22` (616-tile) `WonMart` Neighborhood** based on our hand-drawn layout, navigated via `Camera2D` pan & zoom:
+  - **Sketch Layout & Landmarks:** Upside-down L-shaped **`WonMart`** (with `Main Entrance` facing East), fenced compound with **`Main Gate`** opening onto **`Front Street`** (North–South road), **`Side Street`** across the North, **`South Parking Lot`** (with Cart Kiosk) along the South, **`Storage`** yard in the North-East, and a walled **`Substation`** in the South-East.
+  - **6 Story/Mission-Unlockable Sectors (`S1`–`S6`):** Starts on Day 1 with only **S1 (Main Courtyard & Gate)** unlocked; expands across **S2 (South Parking Lot)**, **S3 (WonMart Rooftop)**, **S4 (Side Street & Back Alley)**, **S5 (Storage Yard & East Alley)**, and **S6 (Power Substation)**—plus **sub-sector clearable Debris pockets** cleared via Day cleanup tasks.
+  - **Playable Rooftops (`Elev +2`):** Once unlocked (S3 `WonMart` Roof & S5 `Storage` Roof), squad members with matching ranged weapons can climb roof ladders (`L`) onto elevated roof perches (`R`) for high-ground tactical positioning.
 
 ### B. Combat Turn System (Night — Unified Engine)
 * **Hybrid Speed Timeline + Shared AP (`C + B`):**
   - **Round-Based Speed Timeline:** At the start of each round, all living units (Allies, Enemies, Auto-Turrets) line up on a visible turn-order bar sorted by **`SPD`**. Speed buffs/debuffs visibly shift turn order.
   - **Shared `AP` Pool:** Each character gets a pool of **Action Points (`AP`)** per turn (buffable via stats/skills/items). `AP` pays for **both**:
-    - **Movement:** `1 AP` per normal hex; higher cost (e.g., `2 AP`) to climb raised elevation tiles or cross rough terrain.
+    - **Movement:** `1 AP` per normal tile; higher cost (e.g., `2 AP`) to climb raised elevation tiles or cross rough terrain.
     - **Skills / Actions:** Each skill has an explicit `AP` cost (e.g., `2–3 AP`).
-  - **Elevation:** Hex tiles support an `elevation` property (start simple in Milestone 1 with 1–2 raised high-ground tiles costing `2 AP` to climb for range/damage advantage).
+  - **Elevation:** Tiles support an `elevation` property (including `Elev +1` crates/docks and `Elev +2` rooftops costing `2 AP` to climb for range/damage advantage).
 * **Two Night Modes Sharing ONE Combat Engine:**
-  1. **Defend Mode:** Turn-based hex combat directly on your `15×15` central-`WonMart` perimeter, where Day-built Barricades, Shock Traps, and Auto-Turrets physically exist on the grid. **Directional Wave Pacing:** Early nights forecast enemies attacking from **1 approach side** (so the 3 starter crew aren't stretched thin), escalating to **2–4 sides** as you recruit more crew and build turrets.
-  2. **Explore Mode:** Randomly generated **Branching Route Map** (Scrap/Mining nodes, Events, Caches, Enemy encounters -> small procedural hex arenas using the exact same combat engine).
+  1. **Defend Mode:** Turn-based isometric combat directly on your unlocked `28×22` `WonMart` perimeter (including playable `Elev +2` rooftops once unlocked), where Day-built Barricades, Shock Traps, and Auto-Turrets physically exist on the grid. **Expandable Wave Pacing:** Starts focused on S1's `Front Street` / `Main Gate` approach, adding South Parking, Side Street, Storage, and Substation breach angles as sectors unlock.
+  2. **Explore Mode:** Randomly generated **Branching Route Map** (Scrap/Mining nodes, Events, Caches, Enemy encounters -> small procedural isometric arenas using the exact same combat engine).
 * **Intel + Free Squad Splitting:**
   - An **Intel Forecast** announces incoming waves *and* high-loot exploration windows.
   - Every night, the player freely assigns characters to **Defending** and **Exploring** squads.
@@ -115,15 +121,22 @@
 * **Project Config (`project.godot`):** `config_version=5`, `1280×720` (`canvas_items` / `keep`), **Nearest** default texture filtering (crisp pixel art), **GL Compatibility** renderer (ready for PC + Web/Vercel/itch.io demos; note: keep Thread Support OFF on Web export to avoid header issues).
 * **Repo Structure:**
   - `project.godot` & `icon.svg` — Configured Godot 4.7.2 project (verified running cleanly with 0 errors/warnings).
-  - `scenes/main.tscn` — Minimal root `Node2D` scene pointing to `scripts/main.gd`.
-  - `scripts/data/` — Reusable Character Sheet & Stat Formula architecture:
+  - `scenes/main.tscn` — Modular Godot 4.7 scene tree (`Main` -> `IsoBoard`, `BoardCamera`, `HUD` -> `InspectorPanel/PanelVBox` -> `MapInspector` + `CrewSheetPanel`).
+  - `scripts/main.gd` — Thin coordinator (~140 lines) wiring signals across `IsoBoard`, `BoardCamera`, `HUDController`, `MapInspector`, and `CrewSheetPanel`.
+  - `scripts/board/` — Reusable isometric grid & camera modules:
+    - `iso_math.gd` (`IsoMath`) — Pure static 2:1 isometric diamond projection, Manhattan distance, and 4-way cardinal neighbor lookup.
+    - `iso_board.gd` (`IsoBoard`) — Renders the `28×22` 2.5D isometric compound in strict diagonal painter's order, manages sector unlocks/debris/landmarks, draws active unit standee, emits `tile_clicked` & `tile_hovered`.
+    - `board_camera.gd` (`BoardCamera`) — Smooth pan (RMB/MMB drag or WASD/Arrows), zoom (Mouse Wheel), bounds clamping, and unlocked-area framing.
+  - `scripts/ui/` — Modular UI panels:
+    - `hud_controller.gd` (`HUDController`) — Status bar, bottom legend, right-panel styling, and `[Map & Sectors (6) | Crew Sheet (3)]` tab switching.
+    - `map_inspector.gd` (`MapInspector`) — Sector toggles, presets (`Day 1`, `Mid S1–S3`, `All 6`), Clear Debris mode, hover readout, and camera frame button.
+    - `crew_sheet_panel.gd` (`CrewSheetPanel`) — Active crew selector, 5 core stats, derived `AP`/`Crit`/`Dodge`/`PWR`, skills, gear, and level-up test buttons.
+  - `scripts/data/` — Reusable Character Sheet, Stat Formula & Map data classes:
     - `stat_formulas.gd` (`StatFormulas`) — Pure static formulas for `AP` tiers, diminishing-return `DEX` Crit/Dodge, `PEN` damage, `DEF`-scaled Shields, custom archetype `PWR`, and Drop Tiers.
     - `skill_data.gd` (`SkillData`) — Skill resource schema (`AP`, range, power, `PEN`, shield, knockback, `SPD`/`AP` deltas).
     - `unit_data.gd` (`UnitData`) — Complete Character Sheet resource (`HP, ATK, DEF, SPD, DEX`, custom `PWR` weights, growth profile, trait, skills, gear slots, bond rank, meal hooks).
     - `starter_roster.gd` (`StarterRoster`) — 3 `WonMart` starter archetypes (*Manager*, *Sparks* the Stock-Bot, *Pip* the Clumsy Assistant) demonstrating 10× integer stats & balanced custom `PWR` weights.
-  - `scripts/main.gd` — **Working `15×15` Central-`WonMart` 2.5D Tilted Hex Grid + `Camera2D` + Live Character Sheet Inspector**:
-    - Odd-r offset ↔ axial coordinate math, accurate mouse-to-hex cube rounding, hex distance helper.
-    - 7-hex elevated `WonMart` compound in the center, 8 raised (`+1 Elev`) loading-dock hexes, 4-sided outer spawn perimeter, smooth `Camera2D` pan (RMB/MMB drag or WASD/Arrows) & zoom (Mouse Wheel), movement range synced to selected unit's derived `AP`, and interactive right-side Character Sheet panel.
+    - `wonmart_map_data.gd` (`WonMartMapData`) — `28×22` (616-hex) sketch-based neighborhood blueprint with 6 unlockable sectors (`S1`–`S6`), L-shaped `WonMart`, Parking Lot, `Side Street`, `Front Street`, `Storage`, `Substation`, playable `Elev +2` roof perches, ladders, and clearable Debris pockets.
   - `data/` & `assets/` — Starter folders ready for data files and pixel art.
   - `.gitignore` — Covers OS/editor files, Node/Web, and Godot `.godot/` cache (keeps `.import` and `.uid` tracked).
 
@@ -132,17 +145,18 @@
 ## 6. Roadmap & Immediate Next Steps
 
 ### Completed
-- [x] **Design Alignment:** Locked Direction B (70% Tactical Hex RPG / 30% Mega-Mart Store & Outpost Hub), World Theme (Mega-Mart + Post-AI + Alien Swarm), Tilted 2.5D Hex Grid, and Speed Timeline + Shared AP combat.
+- [x] **Design Alignment:** Locked Direction B (70% Tactical Isometric RPG / 30% Mega-Mart Store & Outpost Hub), World Theme (Mega-Mart + Post-AI + Alien Swarm), **2.5D Isometric Square (Diamond) Grid**, and Speed Timeline + Shared AP combat.
 - [x] **GitHub Repo:** Initialized & connected `https://github.com/duclm1312/prototype-01` (`main`).
 - [x] **Milestone 0 (Engine Setup):** Installed Godot 4.7.2, verified running cleanly, upgraded starter scene to an interactive **8×8 2.5D Tilted Hex Grid**.
 
-### Next Up — Milestone 1 (Tiny Playable Vertical Slice)
+### Next Up — Milestone 1: Act 1 Vertical Slice (Defense-Only `WonMart`)
 - [x] **Step 1:** Finalize the **Character Sheet / Stat Schema** (Section 4) and implement reusable data classes (`StatFormulas`, `SkillData`, `UnitData`, `StarterRoster`) + live Character Sheet Inspector in Godot.
+- [x] **Step 1.5:** Clean **Node/Scene refactor** into modular Godot Nodes and commit to **2.5D Isometric Square Grid** (`IsoMath`, `IsoBoard`, `BoardCamera`, `HUDController`, `MapInspector`, `CrewSheetPanel`).
 - [ ] **Step 2:** Define the **3 Starter Enemies** (Alien Swarmer, Alien Spitter, Rogue Security Bot) and **3 Starter Defenses** (Barricade, Shock Trap, Auto-Turret).
-- [ ] **Step 3:** Build **Playable Night Defense Battle** on the `15×15` 2.5D Hex Grid: visible **Speed Turn Timeline**, **Shared AP** movement (with raised elevation tiles costing `2 AP`) & skills, basic enemy AI, defenses acting/blocking, and win/lose conditions.
-- [ ] **Step 4:** Add a **Minimal Day Hub Screen** between nights (spend loot to place/upgrade a perimeter defense + complete 1–2 scarce Daily Store Orders -> start next Night).
+- [ ] **Step 3:** Build **Playable Night Defense Battle** on the `28×22` expandable `WonMart` map (testing first inside `S1` Main Courtyard & Gate): visible **Speed Turn Timeline**, **Shared AP** movement (with raised elevation/roof tiles costing `2 AP`) & skills, basic enemy AI, defenses acting/blocking, Store Integrity HP, and win/lose conditions.
+- [ ] **Step 4:** Add a **Minimal Day Hub Screen** between nights (spend loot to clear Debris, place/upgrade perimeter defenses, complete 1–2 scarce Daily Store Orders, quick Meal Time -> start next Night) to deliver a complete Act 1 (`S1–S6`) playable demo!
 
-### Later Milestones
-- [ ] **Milestone 2:** Branching Route Exploration Map + procedural hex arenas (reusing the exact same combat engine) + Squad Splitting & Auto-Resolve + Intel Forecast + Bond Ranks + lightweight Store Counter Slots (2–3 slots + daily demand tag).
+### Later Milestones (Act 2+ Expansion)
+- [ ] **Milestone 2 (Act 2 Mechanics):** Branching Route Exploration Map + new exploration/later-Act maps (reusing the exact same combat engine) + Squad Splitting & Auto-Resolve + Intel Forecast + Bond Ranks + lightweight Store Counter Slots (2–3 slots + daily demand tag) + recruiting toward the full **8–10 character** cast.
 - [ ] **Milestone 3:** Content expansion (more characters, Alien/Bot/Bio-Mech enemies, skills, relationship vignettes) + Pixel Art & Audio polish + Web demo export (itch.io / Vercel).
 - [ ] **Long-Term Parking Lot:** *Dicero*-style async semi-multiplayer (player-to-player trading via Store Counter Slots, co-op community goals, weekly seeded leaderboards).

@@ -1,6 +1,37 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/board/iso_board.gd" id="2_board"]
+[ext_resource type="Script" path="res://scripts/board/board_camera.gd" id="3_cam"]
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/ui/map_inspector.gd" id="5_map_ui"]
+[ext_resource type="Script" path="res://scripts/ui/crew_sheet_panel.gd" id="6_crew_ui"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
+
+[node name="IsoBoard" type="Node2D" parent="."]
+script = ExtResource("2_board")
+
+[node name="BoardCamera" type="Camera2D" parent="."]
+script = ExtResource("3_cam")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+
+[node name="InspectorPanel" type="PanelContainer" parent="HUD"]
+mouse_filter = 0
+
+[node name="PanelVBox" type="VBoxContainer" parent="HUD/InspectorPanel"]
+layout_mode = 2
+mouse_filter = 0
+
+[node name="MapInspector" type="VBoxContainer" parent="HUD/InspectorPanel/PanelVBox"]
+layout_mode = 2
+mouse_filter = 0
+script = ExtResource("5_map_ui")
+
+[node name="CrewSheetPanel" type="VBoxContainer" parent="HUD/InspectorPanel/PanelVBox"]
+layout_mode = 2
+mouse_filter = 0
+script = ExtResource("6_crew_ui")

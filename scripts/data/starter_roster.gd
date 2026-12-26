@@ -23,6 +23,7 @@ static func _create_manager() -> UnitRes:
 	u.role = "Shift Lead (MC)"
 	u.archetype = "Balanced Leader"
 	u.accent_color = Color("#38bdf8")
+	u.sprite_path = "res://assets/sprites/crew_manager.png"
 	u.max_hp = 145
 	u.atk = 52
 	u.def_stat = 35
@@ -91,6 +92,7 @@ static func _create_sparks() -> UnitRes:
 	u.role = "WonMart Stock-Bot"
 	u.archetype = "Vanguard Tank"
 	u.accent_color = Color("#fb923c")
+	u.sprite_path = "res://assets/sprites/crew_sparks.png"
 	u.max_hp = 180
 	u.atk = 40
 	u.def_stat = 60
@@ -158,6 +160,7 @@ static func _create_assistant() -> UnitRes:
 	u.role = "Clumsy Assistant"
 	u.archetype = "Lucky Trickster"
 	u.accent_color = Color("#a855f7")
+	u.sprite_path = "res://assets/sprites/crew_pip.png"
 	u.max_hp = 100
 	u.atk = 55
 	u.def_stat = 15
@@ -185,14 +188,14 @@ static func _create_assistant() -> UnitRes:
 	}
 	u.trait_name = "Happy Accident"
 	u.trait_desc = "Stumbles out of danger (high DEX Dodge/Crit); dodging grants +10 SPD next turn."
-	u.weapon_slot = "Overclocked Barcode Gun"
+	u.weapon_slot = "Hardware Slingshot"
 	u.armor_slot = "Oversized Apron"
 	u.gadget_slot = "Soapy Mop Bucket"
 
 	var zap := SkillRes.create({
-		"id": "price_gun_zap",
-		"display_name": "Price-Gun Zap",
-		"description": "Overclocked scanner beam with 22 PEN.",
+		"id": "canned_bean_shot",
+		"display_name": "Canned-Bean Shot",
+		"description": "Heavy tin-can ricochet with 22 PEN.",
 		"ap_cost": 2,
 		"min_range": 2,
 		"max_range": 4,

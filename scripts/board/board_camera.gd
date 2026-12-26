@@ -1,15 +1,15 @@
 class_name BoardCamera
 extends Camera2D
 
-## Smooth pan/zoom Camera2D for inspecting the 28x22 WonMart compound.
+## Smooth pan/zoom Camera2D for inspecting the 44x34 WonMart compound.
 
 signal recenter_requested
 
 const IMath := preload("res://scripts/board/iso_math.gd")
 
-const MIN_ZOOM := 0.36
+const MIN_ZOOM := 0.24
 const MAX_ZOOM := 1.50
-const PAN_SPEED := 580.0
+const PAN_SPEED := 720.0
 
 var world_bounds := Rect2(Vector2.ZERO, Vector2(1000.0, 600.0))
 var right_panel_px := 414.0

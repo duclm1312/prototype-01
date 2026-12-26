@@ -36,7 +36,7 @@ func _setup_labels() -> void:
 	add_child(status_label)
 
 	legend_label = Label.new()
-	legend_label.text = "Drag RMB/MMB or WASD: Pan  |  Wheel: Zoom  |  Space: Frame Unlocked  |  Orange X: Clearable Debris  |  Cyan: Elev +2 Roof"
+	legend_label.text = "RMB/WASD: Pan | Wheel: Zoom | Space: Frame | R: Rotate Cart | Cyan Bar: Shutter | Defs: Cart (2x1) / Oil / Pallets"
 	legend_label.add_theme_font_size_override("font_size", 12)
 	legend_label.add_theme_color_override("font_color", Color("#94a3b8"))
 	legend_label.mouse_filter = Control.MOUSE_FILTER_IGNORE

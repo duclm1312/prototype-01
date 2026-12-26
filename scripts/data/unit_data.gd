@@ -15,6 +15,7 @@ const STAT_KEYS := ["hp", "atk", "def", "spd", "dex"]
 @export var archetype: String = "Balanced"
 @export var faction: String = "ally"
 @export var accent_color: Color = Color("#38bdf8")
+@export var sprite_path: String = ""
 @export var level: int = 1
 @export var xp: int = 0
 @export var bond_rank: int = 1
